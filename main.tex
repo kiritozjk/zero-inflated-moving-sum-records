@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{Strict moving-sum records with dry-day atoms}
+\author{Jingkun Zhang\\{\small Independent Researcher}\\{\small ORCID: 0009-0002-5055-2527}}
+\date{Research note v0.1 --- December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let independent nonnegative observations have a probability $r$ of being zero and an atomless subexponential positive component. We prove the limiting coefficient of the strict terminal-record probability for every fixed moving-sum width. The coefficient equals a sum of strict survival probabilities for a symmetric walk with staying probability $r^2$. The atomless case and its original prediction are prior work; the contribution is the zero-atom extension, including the exact dry-day correction and treatment of ties.
+\end{abstract}
+\section{Setting and result}
+Let $X_i$ be iid, $\Prob(X_i=0)=r\in[0,1)$, and conditional on $X_i>0$ let their law $H$ be atomless and subexponential on the positive half-line. Write $F$ for the mixture law. For fixed $p\ge2$ and $n>p$, let
+\[
+ S_i=\sum_{j=0}^{p-1}X_{i-j},\qquad Q_n^{(p)}=\Prob(S_n>\max_{p\le i<n}S_i).
+\]
+The strict comparison matters when there are dry days. Godr\`eche and Luck \cite{gl} predict the coefficient for continuous laws; the rigorous atomless argument is given in \cite{r01}. Put $c_k=4^{-k}\binom{2k}{k}$, $d_0(a)=1$, and for $k\ge1$ put
+\[
+ d_k(a)=(1-a)\sum_{h=0}^{k-1}\binom{k-1}{h}(1-a)^h a^{k-1-h}c_{h+1}.
+\]
+\begin{theorem}
+For every fixed $p\ge2$,
+\[
+ \lim_{n\to\infty}nQ_n^{(p)}=R_p(r):=\sum_{k=0}^{p-1}d_k(r^2).
+\]
+In particular $R_3(r)=(15-6r^2-r^4)/8$. For $0\le r<t<1$, $R_p(r)>R_p(t)>1$, and $R_p(r)\to1$ as $r\uparrow1$.
+\end{theorem}
+The limit in $r$ is taken after $n\to\infty$; at $r=1$ the strict terminal record probability is zero for $n>p$.
+\section{Cyclic reduction, including ties}
+For $n\ge2p-1$, put the sample on a circle and denote the sum ending at $i$ by $C_i$. Let $T$ count endpoints $i$ at which $C_i$ strictly exceeds the $n-p$ sums preceding it cyclically. The omitted endpoints are $i+1,\ldots,i+p-1$. Rotation invariance gives $\E T=nQ_n^{(p)}$. Fix any global maximizing endpoint $b$. Every qualifying endpoint has $b$ in its set of $p$ endpoints consisting of itself and the omitted ones, so $0\le T\le p$ even when there are ties.
+
+Let $M$ be the sample maximum. Except for the all-zero event of probability $r^n$, it is positive and unique, at $J$. Let $S,B,Z$ be a specified window sum, its maximum, and the maximum of its $n-p$ exterior coordinates. The exterior maximum is independent of $(S,B)$. With $\bar F=1-F$ define
+\[
+ D(u)=\Prob(S>u,B\le u)=\overline{F^{*p}}(u)-(1-F(u)^p).
+\]
+The standard fixed-convolution property of subexponential laws \cite{fkz} and a binomial expansion over positive coordinates give $\overline{F^{*p}}(u)\sim p(1-r)\bar H(u)=p\bar F(u)$. Thus $D(u)=o(\bar F(u))$. For fixed $\varepsilon>0$ choose $u_0>0$ such that $D(u)\le\varepsilon\bar F(u)$ for $u\ge u_0$. Exchangeability gives $\E\bar F(Z)=(1-r^{n-p+1})/(n-p+1)$: it is the probability an independent extra observation is the positive unique maximum. Consequently
+\[
+ n\E D(Z)\le nF(u_0)^{n-p}+
+ \frac{n\varepsilon(1-r^{n-p+1})}{n-p+1}.
+\]
+Taking the limit superior gives at most $\varepsilon$. A window not containing $J$ can exceed $M$ only when $S>Z$ and $B\le Z$; a union bound over $n$ windows tends to zero by letting $\varepsilon\downarrow0$. Equality $S=Z>0$ has probability zero by independence and the absence of positive atoms of $Z$. On the resulting good event, all outside windows are strictly below $M$; all $p$ windows containing $J$ are at least $M$.
+
+List the latter windows as $C_J,\ldots,C_{J+p-1}$ and let $A$ count their strict left-to-right records, including the first. Define $A=0$ on the all-zero event. On the good event, any outside endpoint faces at least one of these $p$ windows because it omits only $p-1$; thus it cannot qualify. A cluster endpoint omits every later cluster endpoint and compares all earlier ones ($n-p\ge p-1$). Hence $T=A$ on that event, even with within-cluster ties. Since both counts lie in $[0,p]$, $\E T-\E A\to0$.
+\section{The dry-day correction}
+Conditional on the positive maximum $M=m$ and its index, the remaining coordinates are independent with law $F$ truncated at $m$. This follows by representing the sample with independent uniforms and the generalized inverse of $F$: the positive maximum corresponds almost surely to a unique largest uniform above $r$, and the other uniforms are iid below it. The truncated zero probability is $r/F(m)$.
+
+Adjacent cluster differences $C_{J+j}-C_{J+j-1}=X_{J+j}-X_{J+j-p}$, $1\le j<p$, use disjoint coordinate pairs. They are conditionally iid symmetric, with an atom at zero of mass $a_m=(r/F(m))^2$ and otherwise atomless. A new strict record at step $k$ is equivalent, by reversal, to strictly positive partial sums of $k$ such differences. The first difference must be nonzero; among the following $k-1$ differences the number $h$ of nonzero ones is binomial with success probability $1-a_m$. Deleting the intervening zero steps preserves strict positivity. The Sparre Andersen formula for the resulting atomless symmetric walk gives $c_{h+1}$. Thus the conditional record probability is $d_k(a_m)$. Importantly, we have conditioned only on $(M,J)$, not on the good event.
+
+Because $F(M)\to1$ in probability, $a_M\to r^2$; bounded continuity of $d_k$ gives the limit of $\E A$. The all-zero event has vanishing probability. The stated expression follows from $d_1(a)=(1-a)/2$, $d_2(a)=(1-a)(3+a)/8$.
+\section{Monotonicity and relation to known survival formulas}
+The lazy-walk generating function is known from \cite{mms}:
+\[
+ \sum_{k\ge0}d_k(a)z^k=\sqrt{\frac{1-az}{1-z}}.
+\]
+Its positive moment representation (verified by the substitution $x=a+(1-a)\sin^2\theta$) is
+\[
+ d_k(a)=\frac1\pi\int_a^1x^{k-1}\sqrt{\frac{x-a}{1-x}}\,dx,\quad k\ge1.
+\]
+Indeed summing the moments against $z^k$ produces the displayed generating function. For larger $a$ the integrand decreases strictly on the remaining interval and the interval shrinks, proving the strict decrease of $R_p$ and its limit as $a\uparrow1$. This known-survival-function argument is distinct from the new asymptotic reduction to $a=r^2$.
+
+For example, $r=1/2$ gives $R_3=215/128$ rather than $15/8$. The two mechanisms are window overlap (which raises the asymptotic coefficient compared to iid single observations) and ties caused by zero days (which lower it). Actual daily rainfall has seasonal, spatial and temporal dependence, and measurement rounding can create positive atoms. No conclusions for those settings, increasing window widths or finite universal upper bounds are asserted.
+\section{Independent checks and prior art}
+The companion program enumerates all $3^7=2187$ sequences on $\{0,1,2\}$, width three, verifying $345$ strict terminal winners and $2415$ qualifying cyclic cuts, and checks the deterministic reduction individually on all $231$ strict dominant-cluster sequences with unique maximum. It also checks the three-day polynomial at 16 rational dry rates. These verify indexing and tie conventions, not the asymptotic theorem. The primary source \cite{gl} and \cite{mms} were checked visually. Related single-observation rainfall records are studied in \cite{rain}. A bounded search found no equivalent zero-atom moving-sum theorem, not an exhaustive novelty assessment.
+
+\paragraph{Attribution and scope.} Jingkun Zhang is the accountable human author. Astra supplied the proof lead and handoff; ChatGPT independently reviewed the derivation, checked the literature and reproduced the calculations, and prepared the manuscript. AI collaborators are not scholarly authors. Original text is CC BY 4.0 and original code MIT, to the extent of rights held. This is an internally checked research note, not externally peer reviewed; worldwide priority is not certified.
+\begin{thebibliography}{9}
+\bibitem{gl} C. Godr\`eche and J.-M. Luck (2020), Records for the moving average of a time series, J. Stat. Mech. 023201. \href{https://doi.org/10.1088/1742-5468/ab5d08}{doi:10.1088/1742-5468/ab5d08}, Eqs. 7.10--7.11.
+\bibitem{r01} J. Zhang (2026), The fixed-window record asymptotic of Godr\`eche and Luck for subexponential summands. \href{https://doi.org/10.5281/zenodo.24706585}{doi:10.5281/zenodo.24706585}.
+\bibitem{fkz} S. Foss, D. Korshunov and S. Zachary (2013), An Introduction to Heavy-Tailed and Subexponential Distributions, 2nd ed., Springer.
+\bibitem{mms} S. N. Majumdar, P. Mounaix and G. Schehr (2021), Universal record statistics for random walks and L\'evy flights with a nonzero staying probability, J. Phys. A 54, 315002. \href{https://doi.org/10.1088/1751-8121/ac0a2f}{doi:10.1088/1751-8121/ac0a2f}.
+\bibitem{rain} S. N. Majumdar, P. von Bomhard and J. Krug (2019), Exactly solvable record model for rainfall, Phys. Rev. Lett. 122, 158702. \href{https://doi.org/10.1103/PhysRevLett.122.158702}{doi:10.1103/PhysRevLett.122.158702}.
+\end{thebibliography}
+\end{document}

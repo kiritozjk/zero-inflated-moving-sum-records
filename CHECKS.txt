@@ -1,0 +1,1 @@
+Astra 10: exact 2187 cyclic paths; 345 terminal winners; 2415 cuts; 231 dominant clusters; 16 dry-rate formula checks PASS

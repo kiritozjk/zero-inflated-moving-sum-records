@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this research note and reproducibility package."
+title: "Strict moving-sum records with dry-day atoms"
+type: software
+version: "0.1"
+authors:
+  - given-names: Jingkun
+    family-names: Zhang
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+repository-code: "https://github.com/kiritozjk/zero-inflated-moving-sum-records"
+abstract: "For independent nonnegative daily observations whose positive component is atomless and subexponential, we prove the fixed-width terminal strict-record coefficient when zero occurs with probability r. The coefficient is the sum of strict survival probabilities of a symmetric random walk with staying probability r^2. This extends the previously published atomless fixed-width result, credits the known lazy-walk generating function, and identifies the exact dry-day correction. No empirical rainfall or global priority claim."
